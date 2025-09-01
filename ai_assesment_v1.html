@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Maturity Assessment</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --border-radius: 10px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 20px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .page {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px 5px;
+            width: calc(100% - 10px);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .question-card {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .rating-option {
+            flex: 1;
+            text-align: center;
+            padding: 8px 5px;
+            margin: 0 2px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .rating-option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .rating-option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+        
+        .results-section {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            background-color: var(--light);
+        }
+        
+        .maturity-level {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .stage-1 { background-color: #ffe5e5; color: #dc3545; }
+        .stage-2 { background-color: #fff4cc; color: #ffc107; }
+        .stage-3 { background-color: #d1ecf1; color: #0dcaf0; }
+        .stage-4 { background-color: #d4edda; color: #198754; }
+        .stage-5 { background-color: #d1e7dd; color: #146c43; }
+        
+        .recommendation-card {
+            background: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .program-step {
+            padding: 10px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Maturity Assessment</h1>
+            <p>Evaluate and improve your organization's AI capabilities</p>
+        </header>
+        
+        <!-- Introduction Page -->
+        <div id="intro-page" class="page active">
+            <h2>Welcome to the AI Maturity Assessment</h2>
+            <p>This assessment will help you evaluate your organization's current AI capabilities across 7 key categories:</p>
+            <ul>
+                <li>Strategy & Leadership</li>
+                <li>Data Readiness</li>
+                <li>Technology & Infrastructure</li>
+                <li>Talent & Skills</li>
+                <li>Governance & Ethics</li>
+                <li>Business Integration</li>
+                <li>Innovation & Scalability</li>
+            </ul>
+            <p>The assessment takes approximately 15-20 minutes to complete. You'll receive a detailed report with personalized recommendations at the end.</p>
+            <button id="start-btn" class="btn">Start Assessment</button>
+        </div>
+        
+        <!-- Assessment Page -->
+        <div id="assessment-page" class="page">
+            <div class="progress-bar">
+                <div class="progress" id="assessment-progress" style="width: 0%"></div>
+            </div>
+            <h3 id="current-category">Category: Strategy & Leadership</h3>
+            <div id="question-container"></div>
+            <button id="prev-btn" class="btn btn-secondary">Previous Question</button>
+            <button id="next-btn" class="btn">Next Question</button>
+        </div>
+        
+        <!-- Results Page -->
+        <div id="results-page" class="page">
+            <h2>Assessment Results</h2>
+            <div class="results-section">
+                <h3>Overall Maturity Score</h3>
+                <div id="overall-score" class="maturity-level">Calculating...</div>
+                
+                <h3>Category Scores</h3>
+                <div id="category-scores"></div>
+            </div>
+            
+            <div id="ai-analysis-section">
+                <h3>AI-Powered Recommendations</h3>
+                <div id="ai-spinner" class="spinner"></div>
+                <div id="ai-recommendations"></div>
+            </div>
+            
+            <button id="generate-program-btn" class="btn">Generate High-Level Program</button>
+            <div id="program-container" style="display: none;">
+                <h3>Your AI Transformation Program</h3>
+                <div id="program-content"></div>
+            </div>
+            
+            <button id="restart-btn" class="btn btn-secondary">Start New Assessment</button>
+        </div>
+        
+        <footer>
+            <p>AI Maturity Assessment Tool © 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // Assessment data structure
+        const assessmentData = [
+            {
+                category: "Strategy & Leadership",
+                questions: [
+                    "Is there a documented AI strategy aligned with business goals?",
+                    "Do executives actively champion AI initiatives?",
+                    "Is there a dedicated AI budget?",
+                    "Are AI projects prioritized in the org's roadmap?",
+                    "Do you measure AI initiative success with KPIs?",
+                    "Is there cross-departmental collaboration on AI?",
+                    "Are AI risks (e.g., bias, security) part of strategic planning?",
+                    "Do you benchmark AI progress against competitors?",
+                    "Is there a long-term (3-5 year) AI vision?",
+                    "Are AI use cases tied to specific business outcomes?"
+                ]
+            },
+            {
+                category: "Data Readiness",
+                questions: [
+                    "Is data centralized in a data lake/warehouse?",
+                    "Is raw data regularly cleaned and labeled?",
+                    "Do you have a metadata management system?",
+                    "Is data quality monitored in real time?",
+                    "Are data pipelines automated?",
+                    "Do you enforce data governance policies?",
+                    "Is sensitive data anonymized for AI use?",
+                    "Can teams easily access approved datasets?",
+                    "Do you have a master data management (MDM) system?",
+                    "Is historical data stored for model training?",
+                    "Are data sources cataloged and searchable?",
+                    "Is synthetic data used to augment training?"
+                ]
+            },
+            {
+                category: "Technology & Infrastructure",
+                questions: [
+                    "Do you use cloud-based AI/ML platforms (e.g., AWS SageMaker, Azure ML)?",
+                    "Are AI models deployed via MLOps pipelines?",
+                    "Is there a model registry for version control?",
+                    "Do you monitor model drift/performance in production?",
+                    "Are AI APIs available for internal teams?",
+                    "Is your tech stack scalable for AI workloads?",
+                    "Do you use AutoML for rapid prototyping?",
+                    "Are CI/CD pipelines used for AI deployments?",
+                    "Is GPU/TPU infrastructure available for training?",
+                    "Do you leverage pre-trained models (e.g., Hugging Face)?"
+                ]
+            },
+            {
+                category: "Talent & Skills",
+                questions: [
+                    "Do you have an in-house AI/data science team?",
+                    "Are employees trained in AI basics (e.g., Python, ML)?",
+                    "Do you hire for AI-specific roles (e.g., ML engineers)?",
+                    "Is there an AI upskilling program (e.g., certifications)?",
+                    "Do business teams understand AI capabilities?",
+                    "Are AI roles integrated into non-tech departments?",
+                    "Do you partner with universities/AI research labs?",
+                    "Is there a clear AI career progression path?",
+                    "Are leaders trained in AI-driven decision-making?",
+                    "Do you use external AI consultants/experts?"
+                ]
+            },
+            {
+                category: "Governance & Ethics",
+                questions: [
+                    "Is there an AI ethics policy (e.g., fairness, bias)?",
+                    "Are AI models audited for compliance?",
+                    "Do you document model decision logic (explainability)?",
+                    "Is there a process to handle AI model failures?",
+                    "Are AI systems monitored for regulatory compliance?",
+                    "Do you have a redress mechanism for AI errors?",
+                    "Is user consent obtained for data used in AI?",
+                    "Are AI risks assessed before deployment?",
+                    "Is there an AI review board?",
+                    "Do you align with frameworks like EU AI Act?"
+                ]
+            },
+            {
+                category: "Business Integration",
+                questions: [
+                    "Are AI tools embedded in daily workflows?",
+                    "Do employees trust and adopt AI recommendations?",
+                    "Has AI replaced manual processes in any department?",
+                    "Are AI-driven insights used in executive decisions?",
+                    "Do you track ROI for AI projects?",
+                    "Is AI part of customer-facing products/services?",
+                    "Are there AI-powered automation tools (e.g., RPA)?",
+                    "Do you measure AI's impact on operational efficiency?",
+                    "Are there AI-augmented roles (e.g., analytics assistants)?",
+                    "Is AI part of your innovation lab/R&D?"
+                ]
+            },
+            {
+                category: "Innovation & Scalability",
+                questions: [
+                    "Do you experiment with generative AI (e.g., GPT, DALL-E)?",
+                    "Are AI models retrained with new data regularly?",
+                    "Do you invest in emerging AI tech (e.g., quantum ML)?",
+                    "Is AI used for predictive/prescriptive analytics?",
+                    "Do you pilot AI in high-risk/high-reward areas?",
+                    "Are AI systems designed for global scalability?",
+                    "Do you contribute to open-source AI projects?",
+                    "Is AI integrated with IoT/edge devices?",
+                    "Do you patent AI innovations?",
+                    "Is there a sandbox for testing experimental AI?"
+                ]
+            }
+        ];
+
+        // Maturity level recommendations
+        const maturityRecommendations = {
+            "Stage 1: Awareness": [
+                "Focus on AI education and identify pilot projects",
+                "Conduct AI literacy workshops for key stakeholders",
+                "Identify 1-2 low-risk pilot projects (e.g., chatbots, basic analytics)",
+                "Assess data readiness gaps and create a data inventory"
+            ],
+            "Stage 2: Active": [
+                "Invest in data infrastructure and run small-scale AI pilots",
+                "Build robust data pipelines and storage solutions",
+                "Start small-scale AI pilots in areas like predictive maintenance or sentiment analysis",
+                "Hire or develop your first AI specialist to lead initiatives"
+            ],
+            "Stage 3: Operational": [
+                "Scale AI with MLOps, measure ROI, and expand to departments",
+                "Implement MLOps practices for efficient model deployment and monitoring",
+                "Scale successful pilots to other departments and business units",
+                "Establish AI governance policies and ethical guidelines"
+            ],
+            "Stage 4: Systemic": [
+                "Integrate AI into core workflows and explore advanced AI capabilities",
+                "Integrate AI into core business workflows and decision processes",
+                "Adopt advanced AI technologies like NLP and computer vision",
+                "Automate model retraining and performance monitoring"
+            ],
+            "Stage 5: Transformative": [
+                "Lead AI innovation and set industry standards",
+                "Invest in cutting-edge AI like generative AI and autonomous systems",
+                "Lead industry AI standards and best practices",
+                "Build an AI innovation lab to explore transformative applications"
+            ]
+        };
+
+        // State management
+        let currentCategory = 0;
+        let currentQuestion = 0;
+        let answers = Array(assessmentData.length).fill().map(() => []);
+        let categoryScores = Array(assessmentData.length).fill(0);
+        
+        // DOM elements
+        const introPage = document.getElementById('intro-page');
+        const assessmentPage = document.getElementById('assessment-page');
+        const resultsPage = document.getElementById('results-page');
+        const questionContainer = document.getElementById('question-container');
+        const currentCategoryElement = document.getElementById('current-category');
+        const progressBar = document.getElementById('assessment-progress');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const startBtn = document.getElementById('start-btn');
+        const overallScoreElement = document.getElementById('overall-score');
+        const categoryScoresElement = document.getElementById('category-scores');
+        const aiRecommendationsElement = document.getElementById('ai-recommendations');
+        const aiSpinner = document.getElementById('ai-spinner');
+        const generateProgramBtn = document.getElementById('generate-program-btn');
+        const programContainer = document.getElementById('program-container');
+        const programContent = document.getElementById('program-content');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        // Initialize the assessment
+        function initAssessment() {
+            currentCategory = 0;
+            currentQuestion = 0;
+            answers = Array(assessmentData.length).fill().map(() => []);
+            categoryScores = Array(assessmentData.length).fill(0);
+            updateProgressBar();
+            showQuestion();
+        }
+        
+        // Show current question
+        function showQuestion() {
+            currentCategoryElement.textContent = `Category: ${assessmentData[currentCategory].category}`;
+            
+            const question = assessmentData[currentCategory].questions[currentQuestion];
+            const currentAnswer = answers[currentCategory][currentQuestion] || 0;
+            
+            questionContainer.innerHTML = `
+                <div class="question-card">
+                    <div class="question-text">${question}</div>
+                    <div class="rating-scale">
+                        <div class="rating-option ${currentAnswer === 1 ? 'selected' : ''}" data-value="1">1 (Low)</div>
+                        <div class="rating-option ${currentAnswer === 2 ? 'selected' : ''}" data-value="2">2</div>
+                        <div class="rating-option ${currentAnswer === 3 ? 'selected' : ''}" data-value="3">3</div>
+                        <div class="rating-option ${currentAnswer === 4 ? 'selected' : ''}" data-value="4">4</div>
+                        <div class="rating-option ${currentAnswer === 5 ? 'selected' : ''}" data-value="5">5 (High)</div>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners to rating options
+            const ratingOptions = questionContainer.querySelectorAll('.rating-option');
+            ratingOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const value = parseInt(option.getAttribute('data-value'));
+                    answers[currentCategory][currentQuestion] = value;
+                    
+                    // Update UI
+                    ratingOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+            
+            // Update button states
+            prevBtn.disabled = currentCategory === 0 && currentQuestion === 0;
+            
+            // Update progress bar
+            updateProgressBar();
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const totalQuestions = assessmentData.reduce((total, category) => total + category.questions.length, 0);
+            let answeredQuestions = 0;
+            
+            answers.forEach(category => {
+                answeredQuestions += category.filter(answer => answer > 0).length;
+            });
+            
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Calculate scores
+        function calculateScores() {
+            // Calculate category scores
+            for (let i = 0; i < assessmentData.length; i++) {
+                const categoryAnswers = answers[i].filter(answer => answer > 0);
+                if (categoryAnswers.length > 0) {
+                    categoryScores[i] = categoryAnswers.reduce((sum, answer) => sum + answer, 0) / categoryAnswers.length;
+                }
+            }
+            
+            // Calculate overall score
+            const validCategories = categoryScores.filter(score => score > 0);
+            const overallScore = validCategories.reduce((sum, score) => sum + score, 0) / validCategories.length;
+            
+            return {
+                overall: overallScore,
+                categories: categoryScores
+            };
+        }
+        
+        // Determine maturity level
+        function getMaturityLevel(score) {
+            if (score < 2) return "Stage 1: Awareness";
+            if (score < 3) return "Stage 2: Active";
+            if (score < 4) return "Stage 3: Operational";
+            if (score < 5) return "Stage 4: Systemic";
+            return "Stage 5: Transformative";
+        }
+        
+        // Display results
+        function showResults() {
+            const scores = calculateScores();
+            const overallMaturity = getMaturityLevel(scores.overall);
+            
+            // Display overall score
+            overallScoreElement.textContent = `Score: ${scores.overall.toFixed(2)} - ${overallMaturity}`;
+            overallScoreElement.className = `maturity-level stage-${overallMaturity.charAt(6)}`;
+            
+            // Display category scores
+            categoryScoresElement.innerHTML = '';
+            assessmentData.forEach((category, index) => {
+                if (scores.categories[index] > 0) {
+                    const categoryMaturity = getMaturityLevel(scores.categories[index]);
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'results-section';
+                    categoryElement.innerHTML = `
+                        <h4>${category.category}</h4>
+                        <div class="maturity-level stage-${categoryMaturity.charAt(6)}">
+                            Score: ${scores.categories[index].toFixed(2)} - ${categoryMaturity}
+                        </div>
+                    `;
+                    categoryScoresElement.appendChild(categoryElement);
+                }
+            });
+            
+            // Generate AI recommendations after a short delay to simulate processing
+            setTimeout(generateAIRecommendations, 1500);
+        }
+        
+        // Generate AI recommendations (simulated)
+        function generateAIRecommendations() {
+            const scores = calculateScores();
+            const overallMaturity = getMaturityLevel(scores.overall);
+            
+            aiSpinner.style.display = 'none';
+            
+            // Display recommendations based on maturity level
+            aiRecommendationsElement.innerHTML = `
+                <div class="recommendation-card">
+                    <h4>Based on your ${overallMaturity} maturity level:</h4>
+                    <ul>
+                        ${maturityRecommendations[overallMaturity].map(rec => `<li>${rec}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            
+            // Add category-specific recommendations
+            assessmentData.forEach((category, index) => {
+                if (scores.categories[index] > 0) {
+                    const categoryMaturity = getMaturityLevel(scores.categories[index]);
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'recommendation-card';
+                    categoryElement.innerHTML = `
+                        <h4>${category.category} (${categoryMaturity}):</h4>
+                        <p>${getCategorySpecificRecommendations(category.category, categoryMaturity)}</p>
+                    `;
+                    aiRecommendationsElement.appendChild(categoryElement);
+                }
+            });
+        }
+        
+        // Get category-specific recommendations
+        function getCategorySpecificRecommendations(category, maturity) {
+            // This is a simplified version - in a real app, this would be more sophisticated
+            const recommendations = {
+                "Strategy & Leadership": {
+                    "Stage 1: Awareness": "Develop a formal AI strategy aligned with business objectives and secure executive sponsorship.",
+                    "Stage 2: Active": "Establish clear AI governance and define measurable KPIs for AI initiatives.",
+                    "Stage 3: Operational": "Integrate AI into strategic planning and allocate dedicated budget for AI expansion.",
+                    "Stage 4: Systemic": "Make AI a core component of business strategy and regularly benchmark against industry leaders.",
+                    "Stage 5: Transformative": "Pioneer new AI-driven business models and set industry standards for AI excellence."
+                },
+                "Data Readiness": {
+                    "Stage 1: Awareness": "Conduct a data audit to identify available data sources and quality issues.",
+                    "Stage 2: Active": "Implement basic data governance and establish centralized data storage.",
+                    "Stage 3: Operational": "Automate data pipelines and implement data quality monitoring.",
+                    "Stage 4: Systemic": "Establish advanced metadata management and enable self-service data access.",
+                    "Stage 5: Transformative": "Implement real-time data streaming and advanced synthetic data generation."
+                }
+                // Additional category recommendations would be added here
+            };
+            
+            return recommendations[category]?.[maturity] || "Focus on improving capabilities in this area based on your overall maturity level.";
+        }
+        
+        // Generate high-level program
+        function generateProgram() {
+            const scores = calculateScores();
+            const overallMaturity = getMaturityLevel(scores.overall);
+            
+            programContent.innerHTML = `
+                <div class="program-step">
+                    <h4>Phase 1: Foundation (Months 1-3)</h4>
+                    <p>${maturityRecommendations[overallMaturity][0]}</p>
+                    <ul>
+                        <li>Conduct AI readiness assessment</li>
+                        <li>Identify quick-win pilot projects</li>
+                        <li>Establish AI task force</li>
+                    </ul>
+                </div>
+                <div class="program-step">
+                    <h4>Phase 2: Development (Months 4-9)</h4>
+                    <p>${maturityRecommendations[overallMaturity][1]}</p>
+                    <ul>
+                        <li>Develop AI infrastructure</li>
+                        <li>Execute pilot projects</li>
+                        <li>Begin talent development program</li>
+                    </ul>
+                </div>
+                <div class="program-step">
+                    <h4>Phase 3: Scaling (Months 10-18)</h4>
+                    <p>${maturityRecommendations[overallMaturity][2]}</p>
+                    <ul>
+                        <li>Expand successful pilots</li>
+                        <li>Implement MLOps practices</li>
+                        <li>Establish AI governance framework</li>
+                    </ul>
+                </div>
+                <div class="program-step">
+                    <h4>Phase 4: Transformation (Months 19-24)</h4>
+                    <p>${maturityRecommendations[overallMaturity][3] || "Achieve AI-driven transformation"}</p>
+                    <ul>
+                        <li>Integrate AI across organization</li>
+                        <li>Develop advanced AI capabilities</li>
+                        <li>Measure and optimize ROI</li>
+                    </ul>
+                </div>
+            `;
+            
+            programContainer.style.display = 'block';
+            generateProgramBtn.textContent = 'Regenerate Program';
+        }
+        
+        // Event listeners
+        startBtn.addEventListener('click', () => {
+            introPage.classList.remove('active');
+            assessmentPage.classList.add('active');
+            initAssessment();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            // Save answer if selected
+            if (!answers[currentCategory][currentQuestion]) {
+                answers[currentCategory][currentQuestion] = 0;
+            }
+            
+            // Move to next question or category
+            if (currentQuestion < assessmentData[currentCategory].questions.length - 1) {
+                currentQuestion++;
+            } else if (currentCategory < assessmentData.length - 1) {
+                currentCategory++;
+                currentQuestion = 0;
+            } else {
+                // Assessment complete
+                assessmentPage.classList.remove('active');
+                resultsPage.classList.add('active');
+                showResults();
+                return;
+            }
+            
+            showQuestion();
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            // Move to previous question or category
+            if (currentQuestion > 0) {
+                currentQuestion--;
+            } else if (currentCategory > 0) {
+                currentCategory--;
+                currentQuestion = assessmentData[currentCategory].questions.length - 1;
+            }
+            
+            showQuestion();
+        });
+        
+        generateProgramBtn.addEventListener('click', generateProgram);
+        
+        restartBtn.addEventListener('click', () => {
+            resultsPage.classList.remove('active');
+            introPage.classList.add('active');
+        });
+    </script>
+</body>
+</html>
